@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nexa X200 Pro — Kupon Undian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7F4;
+    --surface:#FFFFFF;
+    --primary:#0B6E4F;
+    --primary-dark:#074935;
+    --primary-tint:#E4F1EB;
+    --accent:#F2B705;
+    --accent-dark:#B77F00;
+    --urgent:#E63946;
+    --text:#14201B;
+    --text-muted:#5B6B63;
+    --border:#E1E7E0;
+    --font-display:'Bricolage Grotesque', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:#E7EBE6;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  .frame{
+    max-width:460px;
+    margin:0 auto;
+    background:var(--bg);
+    min-height:100vh;
+    position:relative;
+    box-shadow:0 0 60px rgba(0,0,0,0.12);
+  }
+  @media (min-width:520px){
+    body{padding:24px 0;}
+    .frame{min-height:calc(100vh - 48px); border-radius:28px; overflow:hidden;}
+  }
+
+  /* demo banner */
+  .demo-banner{
+    background:var(--text);
+    color:#fff;
+    font-size:11.5px;
+    text-align:center;
+    padding:7px 12px;
+    letter-spacing:.02em;
+  }
+  .demo-banner b{color:var(--accent);}
+
+  /* top bar */
+  .topbar{
+    position:sticky; top:0; z-index:30;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 14px;
+    background:rgba(245,247,244,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--surface); border:1px solid var(--border);
+    cursor:pointer; transition:transform .15s ease;
+  }
+  .icon-btn:active{transform:scale(0.92);}
+  .icon-btn.liked svg{fill:var(--urgent); stroke:var(--urgent);}
+  .topbar-title{font-family:var(--font-display); font-weight:600; font-size:14px; color:var(--text-muted);}
+  .topbar-actions{display:flex; gap:8px;}
+
+  main{padding-bottom:112px;}
+
+  /* gallery */
+  .gallery{
+    position:relative;
+    aspect-ratio:1/1;
+    background:linear-gradient(155deg,#0B6E4F 0%,#0A5A41 55%,#083F2E 100%);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .gallery::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(242,183,5,0.18), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,255,255,0.08), transparent 45%);
+  }
+  .gallery-badge{
+    position:absolute; top:14px; left:14px;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35);
+    color:#fff; font-size:11px; font-weight:600;
+    padding:5px 10px; border-radius:20px;
+    display:flex; align-items:center; gap:5px;
+    backdrop-filter:blur(4px);
+  }
+  .gallery-badge .dot{width:6px; height:6px; border-radius:50%; background:#4ADE80; box-shadow:0 0 0 3px rgba(74,222,128,0.25); animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .device-illustration{width:52%; position:relative; z-index:1; filter:drop-shadow(0 20px 30px rgba(0,0,0,0.35));}
+  .gallery-dots{position:absolute; bottom:14px; left:0; right:0; display:flex; justify-content:center; gap:6px;}
+  .gallery-dots button{
+    width:6px; height:6px; border-radius:50%; border:none;
+    background:rgba(255,255,255,0.35); cursor:pointer; padding:0;
+    transition:all .2s ease;
+  }
+  .gallery-dots button.active{width:18px; border-radius:4px; background:#fff;}
+  .gallery-caption{
+    position:absolute; bottom:28px; left:14px;
+    color:rgba(255,255,255,0.75); font-size:11px; font-weight:500;
+  }
+
+  .content{padding:16px 16px 0;}
+
+  .brand-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;}
+  .brand-tag{color:var(--primary); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;}
+  .sold-count{font-size:11px; color:var(--text-muted);}
+  h1.product-title{
+    font-family:var(--font-display);
+    font-size:21px; font-weight:600; line-height:1.25;
+    margin-bottom:14px;
+  }
+
+  /* ticket card */
+  .ticket{
+    background:var(--surface);
+    border-radius:18px;
+    border:1px solid var(--border);
+    box-shadow:0 2px 10px rgba(20,32,27,0.05);
+    position:relative;
+    margin-bottom:16px;
+    overflow:visible;
+  }
+  .ticket-stamp{
+    position:absolute; top:-10px; right:14px;
+    background:var(--accent); color:#3A2900;
+    font-family:var(--font-mono); font-weight:700; font-size:10.5px;
+    padding:5px 10px; border-radius:6px;
+    transform:rotate(4deg);
+    box-shadow:0 3px 8px rgba(242,183,5,0.4);
+  }
+  .ticket-top{padding:18px 18px 16px;}
+  .price-original{font-size:13px; color:var(--text-muted); text-decoration:line-through; margin-bottom:2px;}
+  .price-row{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+  .price-coupon{font-family:var(--font-display); font-size:30px; font-weight:800; color:var(--primary-dark);}
+  .save-badge{
+    background:var(--primary-tint); color:var(--primary-dark);
+    font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px;
+  }
+  .price-sub{font-size:12px; color:var(--text-muted); margin-top:4px;}
+
+  .ticket-divider{position:relative; height:1px; background:transparent;}
+  .ticket-divider .dash{
+    position:absolute; left:22px; right:22px; top:0;
+    border-top:2px dashed var(--border);
+  }
+  .ticket-divider .notch{
+    position:absolute; top:-9px; width:18px; height:18px; border-radius:50%;
+    background:#E7EBE6;
+  }
+  .ticket-divider .notch.left{left:-9px;}
+  .ticket-divider .notch.right{right:-9px;}
+  @media (min-width:520px){
+    .ticket-divider .notch{background:#E7EBE6;}
+  }
+
+  .ticket-bottom{padding:16px 18px 18px; display:flex; align-items:center; gap:10px;}
+  .ticket-bottom svg{flex-shrink:0; color:var(--primary);}
+  .ticket-bottom p{font-size:12.5px; color:var(--text-muted); line-height:1.4;}
+  .ticket-bottom b{color:var(--text);}
+
+  /* progress */
+  .progress-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:16px 18px; margin-bottom:16px;
+  }
+  .progress-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+  .progress-head .label{font-size:13px; font-weight:600;}
+  .progress-head .pct{font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--accent-dark);}
+  .progress-track{
+    height:10px; background:var(--primary-tint); border-radius:20px; overflow:hidden;
+    position:relative;
+  }
+  .progress-fill{
+    height:100%; border-radius:20px;
+    background:linear-gradient(90deg, var(--accent-dark), var(--accent));
+    width:0%; transition:width 1s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+  }
+  .progress-fill.full{background:linear-gradient(90deg,#B31E2A, var(--urgent));}
+  .progress-foot{display:flex; justify-content:space-between; margin-top:8px; font-size:11.5px; color:var(--text-muted);}
+  .progress-foot b{color:var(--text);}
+
+  /* countdown */
+  .draw-card{
+    background:var(--primary-dark); color:#fff; border-radius:16px;
+    padding:16px 18px; margin-bottom:16px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .draw-head{display:flex; align-items:center; gap:8px; font-size:12.5px; color:rgba(255,255,255,0.75);}
+  .draw-date{font-family:var(--font-display); font-weight:600; font-size:14.5px;}
+  .countdown{display:flex; gap:8px;}
+  .countdown .box{
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15);
+    border-radius:10px; padding:8px 0; flex:1; text-align:center;
+  }
+  .countdown .box .num{font-family:var(--font-mono); font-size:18px; font-weight:700;}
+  .countdown .box .unit{font-size:9.5px; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:.04em;}
+
+  /* tabs */
+  .tabs{display:flex; gap:4px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:4px; margin-bottom:12px;}
+  .tab-btn{
+    flex:1; border:none; background:transparent; padding:9px 4px; border-radius:9px;
+    font-size:12.5px; font-weight:600; color:var(--text-muted); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab-btn.active{background:var(--primary); color:#fff;}
+  .tab-panel{display:none; font-size:13px; line-height:1.65; color:var(--text-muted); padding:2px 2px 18px;}
+  .tab-panel.active{display:block;}
+  .tab-panel ol, .tab-panel ul{padding-left:18px; display:flex; flex-direction:column; gap:6px;}
+  .tab-panel b{color:var(--text);}
+
+  /* section title */
+  .section-title{
+    font-family:var(--font-display); font-weight:600; font-size:16px;
+    margin:22px 0 12px;
+  }
+
+  /* cek kupon */
+  .lookup-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 18px; margin-bottom:16px;
+  }
+  .lookup-row{display:flex; gap:8px; margin-top:10px;}
+  .lookup-row input{
+    flex:1; border:1px solid var(--border); border-radius:10px; padding:11px 12px;
+    font-size:13.5px; font-family:var(--font-body); background:var(--bg);
+  }
+  .lookup-row input:focus{outline:2px solid var(--primary); outline-offset:1px;}
+  .lookup-row button{
+    background:var(--text); color:#fff; border:none; border-radius:10px;
+    padding:0 16px; font-weight:600; font-size:13px; cursor:pointer;
+  }
+  .lookup-results{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+  .coupon-chip{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--bg); border:1px dashed var(--border); border-radius:10px; padding:10px 12px;
+  }
+  .coupon-chip .num{font-family:var(--font-mono); font-weight:700; font-size:13px;}
+  .coupon-chip .status{font-size:11px; font-weight:600; padding:3px 8px; border-radius:20px; background:var(--primary-tint); color:var(--primary-dark);}
+  .coupon-chip .status.win{background:#FFF3D0; color:var(--accent-dark);}
+  .empty-note{font-size:12.5px; color:var(--text-muted); text-align:center; padding:10px 0;}
+
+  /* pemenang */
+  .winner-card{
+    border-radius:16px; padding:20px 18px; margin-bottom:16px; text-align:center;
+    background:var(--surface); border:1px solid var(--border);
+  }
+  .winner-card.revealed{background:linear-gradient(160deg,#FFF7DE,#FFECAF); border-color:#F2D46B;}
+  .winner-card .trophy{font-size:30px; margin-bottom:6px;}
+  .winner-card .num{font-family:var(--font-mono); font-size:20px; font-weight:700; margin:4px 0;}
+  .winner-card p{font-size:12.5px; color:var(--text-muted); line-height:1.5;}
+  .demo-trigger{
+    margin-top:12px; font-size:11.5px; color:var(--primary); background:none; border:1px dashed var(--primary);
+    padding:7px 12px; border-radius:20px; cursor:pointer; font-weight:600;
+  }
+
+  /* faq */
+  .faq details{
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    margin-bottom:8px; padding:2px 4px;
+  }
+  .faq summary{
+    list-style:none; cursor:pointer; padding:12px 12px; font-size:13.5px; font-weight:600;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+"; font-size:18px; color:var(--text-muted); font-weight:400;}
+  .faq details[open] summary::after{content:"–";}
+  .faq p{font-size:12.5px; color:var(--text-muted); line-height:1.6; padding:0 12px 14px;}
+
+  .footer-note{padding:18px 4px 24px; text-align:center; font-size:11px; color:var(--text-muted);}
+
+  /* sticky buy bar */
+  .buybar{
+    position:sticky; bottom:0; left:0; right:0; z-index:30;
+    background:var(--surface); border-top:1px solid var(--border);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; gap:10px;
+  }
+  .stepper{display:flex; align-items:center; border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+  .stepper button{
+    width:34px; height:40px; border:none; background:var(--bg); font-size:16px; cursor:pointer; color:var(--text);
+  }
+  .stepper span{width:26px; text-align:center; font-weight:700; font-size:13.5px; font-family:var(--font-mono);}
+  .buy-btn{
+    flex:1; height:46px; border:none; border-radius:12px;
+    background:var(--primary); color:#fff; font-weight:700; font-size:14px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:transform .12s ease;
+  }
+  .buy-btn:active{transform:scale(0.98);}
+  .buy-btn:disabled{background:#C9CFC9; color:#7C857E; cursor:not-allowed;}
+  .buy-total{font-size:10.5px; opacity:.85; font-weight:500;}
+
+  /* modal / sheet */
+  .overlay{
+    position:fixed; inset:0; background:rgba(10,15,12,0.5); z-index:50;
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  @media (min-width:520px){.overlay{align-items:center;}}
+  .sheet{
+    background:var(--surface); width:100%; max-width:460px; border-radius:20px 20px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    transform:translateY(100%); transition:transform .25s cubic-bezier(.2,.8,.2,1);
+    max-height:88vh; overflow-y:auto;
+  }
+  .overlay.open .sheet{transform:translateY(0);}
+  @media (min-width:520px){
+    .sheet{border-radius:20px; transform:translateY(20px); max-width:400px;}
+  }
+  .sheet-handle{width:36px; height:4px; background:var(--border); border-radius:4px; margin:0 auto 14px;}
+  .sheet h3{font-family:var(--font-display); font-size:17px; margin-bottom:14px;}
+  .field{margin-bottom:12px;}
+  .field label{font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:5px;}
+  .field input{
+    width:100%; border:1px solid var(--border); border-radius:10px; padding:11px 12px;
+    font-size:13.5px; font-family:var(--font-body); background:var(--bg);
+  }
+  .field input:focus{outline:2px solid var(--primary); outline-offset:1px;}
+  .order-summary{background:var(--bg); border-radius:10px; padding:12px; margin:14px 0; font-size:12.5px;}
+  .order-summary div{display:flex; justify-content:space-between; margin-bottom:5px;}
+  .order-summary .total{font-weight:700; font-size:14px; color:var(--text); border-top:1px dashed var(--border); padding-top:7px; margin-top:7px;}
+  .confirm-btn{
+    width:100%; height:46px; border:none; border-radius:12px; background:var(--primary); color:#fff;
+    font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .confirm-btn:disabled{opacity:.6;}
+  .close-sheet{position:absolute; top:14px; right:14px; background:none; border:none; cursor:pointer; color:var(--text-muted);}
+
+  .success-view{text-align:center; padding:6px 4px 4px;}
+  .success-view .check{
+    width:56px; height:56px; border-radius:50%; background:var(--primary-tint); color:var(--primary);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+  }
+  .success-view h3{margin-bottom:4px;}
+  .success-view p{font-size:12.5px; color:var(--text-muted); margin-bottom:14px;}
+  .success-numbers{display:flex; flex-direction:column; gap:8px; margin-bottom:16px;}
+  .success-numbers .chip{
+    background:var(--bg); border:1px dashed var(--primary); border-radius:10px; padding:10px;
+    font-family:var(--font-mono); font-weight:700; font-size:14px; color:var(--primary-dark);
+  }
+
+  .spinner{width:16px; height:16px; border:2px solid rgba(255,255,255,0.4); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .toast{
+    position:fixed; left:50%; bottom:100px; transform:translate(-50%,20px);
+    background:var(--text); color:#fff; font-size:12.5px; font-weight:500;
+    padding:10px 16px; border-radius:30px; z-index:60; opacity:0; transition:all .25s ease; pointer-events:none;
+    max-width:90%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+
+  #confetti-canvas{position:fixed; inset:0; pointer-events:none; z-index:70;}
+
+  ::selection{background:var(--accent); color:var(--text);}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="demo-banner">🎬 <b>MODE DEMO</b> — semua data di halaman ini simulasi, belum terhubung sistem pembayaran nyata</div>
+
+  <div class="topbar">
+    <div class="icon-btn" onclick="showToast('Kembali ke katalog — aktif di versi lengkap')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </div>
+    <div class="topbar-title">Detail Produk</div>
+    <div class="topbar-actions">
+      <div class="icon-btn" id="likeBtn" onclick="toggleLike()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </div>
+      <div class="icon-btn" onclick="showToast('Tautan disalin (simulasi)')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="gallery">
+      <div class="gallery-badge"><span class="dot"></span> Kampanye Berlangsung</div>
+      <svg class="device-illustration" viewBox="0 0 200 400" fill="none">
+        <rect x="10" y="10" width="180" height="380" rx="34" fill="#0F2B22" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+        <rect x="20" y="34" width="160" height="332" rx="18" fill="url(#screenGrad)"/>
+        <rect x="70" y="18" width="60" height="10" rx="5" fill="#0A2019"/>
+        <circle cx="100" cy="382" r="4" fill="rgba(255,255,255,0.25)"/>
+        <circle cx="145" cy="90" r="20" fill="#123A2C" stroke="rgba(255,255,255,0.15)"/>
+        <circle cx="145" cy="90" r="10" fill="#0A2019"/>
+        <defs>
+          <linearGradient id="screenGrad" x1="20" y1="34" x2="180" y2="366" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F2B705" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#0B6E4F" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="gallery-caption" id="galleryCaption">Tampak depan</div>
+      <div class="gallery-dots">
+        <button class="active" onclick="setSlide(0,this)"></button>
+        <button onclick="setSlide(1,this)"></button>
+        <button onclick="setSlide(2,this)"></button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="brand-row">
+        <span class="brand-tag">Nexa Official</span>
+        <span class="sold-count" id="soldCountTop">247 kupon terjual</span>
+      </div>
+      <h1 class="product-title">Kupon Undian — Nexa X200 Pro 256GB, AMOLED 6.7", Kamera 200MP</h1>
+
+      <div class="ticket">
+        <div class="ticket-stamp">E-KUPON</div>
+        <div class="ticket-top">
+          <div class="price-original">Harga unit asli Rp15.999.000</div>
+          <div class="price-row">
+            <span class="price-coupon">Rp49.000</span>
+            <span class="save-badge">Hemat 99,7%</span>
+          </div>
+          <div class="price-sub">Harga per kupon · maks. 5 kupon / pembeli</div>
+        </div>
+        <div class="ticket-divider"><div class="dash"></div><div class="notch left"></div><div class="notch right"></div></div>
+        <div class="ticket-bottom">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V6a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M12 4v16" stroke-dasharray="3 3"/></svg>
+          <p>Tiap kupon = <b>1 nomor unik</b> dan <b>1 kesempatan menang</b>. Nomor dikirim ke WhatsApp begitu pembayaran berhasil.</p>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span class="label">Kuota kupon</span>
+          <span class="pct" id="progressPct">49%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-foot">
+          <span><b id="soldNum">247</b> terjual</span>
+          <span><b id="remainNum">253</b> tersisa dari 500</span>
+        </div>
+      </div>
+
+      <div class="draw-card">
+        <div class="draw-head">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Jadwal pengundian
+        </div>
+        <div class="draw-date" id="drawDateLabel">Minggu, 10 Agustus 2026 · 20.00 WIB</div>
+        <div class="countdown" id="countdownBox">
+          <div class="box"><div class="num" id="cdDays">--</div><div class="unit">Hari</div></div>
+          <div class="box"><div class="num" id="cdHours">--</div><div class="unit">Jam</div></div>
+          <div class="box"><div class="num" id="cdMins">--</div><div class="unit">Menit</div></div>
+          <div class="box"><div class="num" id="cdSecs">--</div><div class="unit">Detik</div></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setTab(0,this)">Deskripsi</button>
+        <button class="tab-btn" onclick="setTab(1,this)">Cara Kerja</button>
+        <button class="tab-btn" onclick="setTab(2,this)">S&K</button>
+      </div>
+      <div class="tab-panel active" data-tab="0">
+        Nexa X200 Pro 256GB adalah flagship terbaru dengan layar AMOLED 6.7", chipset generasi terbaru, kamera utama 200MP, dan baterai 5000mAh dengan fast charging 100W. Unit baru resmi, lengkap dus dan aksesoris, bergaransi 1 tahun.
+      </div>
+      <div class="tab-panel" data-tab="1">
+        <ol>
+          <li>Beli kupon seharga <b>Rp49.000</b>, bisa lebih dari 1 (maks. 5 per pembeli).</li>
+          <li>Setiap kupon mendapat <b>nomor unik</b>, dikirim otomatis ke WhatsApp.</li>
+          <li>Saat kuota 500 kupon terjual habis, pengundian dijadwalkan sesuai tanggal di atas.</li>
+          <li>Pengundian dilakukan terbuka lewat live, memakai pengacak nomor.</li>
+          <li>Pemenang dihubungi via WhatsApp dan bisa dicek mandiri di halaman "Cek Pemenang".</li>
+        </ol>
+      </div>
+      <div class="tab-panel" data-tab="2">
+        <ul>
+          <li>Pembelian kupon bersifat final dan tidak dapat dibatalkan.</li>
+          <li>1 nomor WhatsApp maksimal untuk 5 kupon.</li>
+          <li>Pemenang wajib konfirmasi dalam 3x24 jam, jika tidak akan diundi ulang.</li>
+          <li>Ongkos kirim hadiah ke seluruh Indonesia ditanggung penyelenggara.</li>
+        </ul>
+      </div>
+
+      <div class="section-title">Cek Kupon Saya</div>
+      <div class="lookup-card">
+        <div style="font-size:12.5px; color:var(--text-muted);">Masukkan nomor WhatsApp yang dipakai saat membeli.</div>
+        <div class="lookup-row">
+          <input type="tel" id="lookupPhone" placeholder="Contoh: 0812xxxxxxx">
+          <button onclick="cekKupon()">Cek</button>
+        </div>
+        <div class="lookup-results" id="lookupResults"></div>
+      </div>
+
+      <div class="section-title">Cek Pemenang</div>
+      <div class="winner-card" id="winnerCard">
+        <div style="font-size:13px; color:var(--text-muted);">Pengundian belum dilaksanakan. Nantikan pada jadwal di atas.</div>
+        <button class="demo-trigger" onclick="simulasiUndian()">🎬 Simulasikan pengundian (khusus demo)</button>
+      </div>
+
+      <div class="section-title">Pertanyaan Umum</div>
+      <div class="faq">
+        <details>
+          <summary>Apa yang saya dapat dari kupon ini?</summary>
+          <p>Setiap kupon memberi satu nomor unik yang diikutsertakan dalam pengundian untuk memenangkan 1 unit Nexa X200 Pro 256GB.</p>
+        </details>
+        <details>
+          <summary>Bagaimana jika kuota belum habis saat tanggal undian?</summary>
+          <p>Jadwal dapat diperpanjang. Informasi terbaru akan diumumkan langsung di halaman ini.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara klaim hadiah bila menang?</summary>
+          <p>Tim kami menghubungi pemenang melalui WhatsApp yang didaftarkan untuk proses verifikasi dan pengiriman.</p>
+        </details>
+        <details>
+          <summary>Apakah kupon bisa dikembalikan atau ditukar?</summary>
+          <p>Pembelian kupon bersifat final dan tidak dapat dibatalkan maupun ditukar.</p>
+        </details>
+      </div>
+
+      <div class="footer-note">Halaman demo untuk keperluan presentasi · data & nomor kupon bersifat simulasi</div>
+    </div>
+  </main>
+
+  <div class="buybar" id="buybar">
+    <div class="stepper">
+      <button onclick="changeQty(-1)">–</button>
+      <span id="qtyLabel">1</span>
+      <button onclick="changeQty(1)">+</button>
+    </div>
+    <button class="buy-btn" id="buyBtn" onclick="openSheet()">
+      <span id="buyBtnLabel">Beli Kupon Sekarang</span>
+    </button>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="confetti-canvas"></canvas>
+</div>
+
+<script>
+/* ---------- state (in-memory only, no storage APIs) ---------- */
+const TOTAL_KUOTA = 500;
+const HARGA_KUPON = 49000;
+const HARGA_ASLI = 15999000;
+const DRAW_DATE = new Date('2026-08-10T20:00:00+07:00');
+
+let terjual = 247;
+let qty = 1;
+let purchases = []; // {name, phone, numbers:[], time}
+let winner = null;
+let liked = false;
+
+/* ---------- helpers ---------- */
+function rupiah(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+function sisaKuota(){ return TOTAL_KUOTA - terjual; }
+function normPhone(p){ return p.replace(/[^0-9]/g,''); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+function toggleLike(){
+  liked = !liked;
+  document.getElementById('likeBtn').classList.toggle('liked', liked);
+  showToast(liked ? 'Ditambahkan ke wishlist' : 'Dihapus dari wishlist');
+}
+
+function setSlide(i, el){
+  document.querySelectorAll('.gallery-dots button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const captions = ['Tampak depan','Tampak belakang','Kemasan & aksesoris'];
+  document.getElementById('galleryCaption').textContent = captions[i];
+}
+
+function setTab(i, el){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelector('.tab-panel[data-tab="'+i+'"]').classList.add('active');
+}
+
+/* ---------- progress / countdown / buybar render ---------- */
+function renderProgress(){
+  const pct = Math.min(100, Math.round((terjual/TOTAL_KUOTA)*100));
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  fill.classList.toggle('full', terjual >= TOTAL_KUOTA);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('soldNum').textContent = terjual;
+  document.getElementById('remainNum').textContent = sisaKuota();
+  document.getElementById('soldCountTop').textContent = terjual + ' kupon terjual';
+
+  const buyBtn = document.getElementById('buyBtn');
+  const buyBtnLabel = document.getElementById('buyBtnLabel');
+  const buybar = document.getElementById('buybar');
+  if(sisaKuota() <= 0){
+    buyBtn.disabled = true;
+    buyBtnLabel.textContent = 'Kupon Habis — Menunggu Pengundian';
+    document.querySelector('.stepper').style.visibility = 'hidden';
+  } else {
+    buyBtn.disabled = false;
+    buyBtnLabel.textContent = 'Beli Kupon Sekarang';
+    document.querySelector('.stepper').style.visibility = 'visible';
+  }
+}
+
+function changeQty(d){
+  const maxQty = Math.min(5, sisaKuota());
+  qty = Math.max(1, Math.min(maxQty, qty + d));
+  document.getElementById('qtyLabel').textContent = qty;
+}
+
+function tickCountdown(){
+  const now = new Date();
+  let diff = DRAW_DATE - now;
+  if(diff < 0) diff = 0;
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('cdDays').textContent = String(d).padStart(2,'0');
+  document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+}
+setInterval(tickCountdown, 1000);
+tickCountdown();
+
+/* ---------- checkout sheet ---------- */
+function openSheet(){
+  if(sisaKuota() <= 0) return;
+  const total = qty * HARGA_KUPON;
+  document.getElementById('sheet').innerHTML = `
+    <button class="close-sheet" onclick="closeSheet()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="sheet-handle"></div>
+    <h3>Konfirmasi Pembelian</h3>
+    <div class="field">
+      <label>Nama lengkap</label>
+      <input id="fName" type="text" placeholder="Nama kamu">
+    </div>
+    <div class="field">
+      <label>Nomor WhatsApp</label>
+      <input id="fPhone" type="tel" placeholder="0812xxxxxxx">
+    </div>
+    <div class="order-summary">
+      <div><span>Jumlah kupon</span><span>${qty}x</span></div>
+      <div><span>Harga per kupon</span><span>${rupiah(HARGA_KUPON)}</span></div>
+      <div class="total"><span>Total bayar</span><span>${rupiah(total)}</span></div>
+    </div>
+    <button class="confirm-btn" id="confirmBtn" onclick="submitPurchase()">
+      <span>Konfirmasi Pembelian (Simulasi)</span>
+    </button>
+  `;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeSheet(){
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function submitPurchase(){
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  if(!name || !phone){
+    showToast('Isi nama dan nomor WhatsApp dulu ya');
+    return;
+  }
+  if(qty > sisaKuota()){
+    showToast('Kuota tidak mencukupi');
+    return;
+  }
+  const btn = document.getElementById('confirmBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span><span>Memproses pembayaran…</span>';
+
+  setTimeout(()=>{
+    const numbers = [];
+    for(let i=0;i<qty;i++){
+      terjual += 1;
+      numbers.push('NX-' + String(terjual).padStart(6,'0'));
+    }
+    purchases.push({ name, phone: normPhone(phone), numbers, time: new Date() });
+    renderProgress();
+    qty = 1;
+    document.getElementById('qtyLabel').textContent = qty;
+
+    document.getElementById('sheet').innerHTML = `
+      <button class="close-sheet" onclick="closeSheet()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="success-view">
+        <div class="check">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3>Pembelian berhasil</h3>
+        <p>Nomor kupon kamu sudah tercatat. Simpan atau catat nomor di bawah ini.</p>
+        <div class="success-numbers">
+          ${numbers.map(n=>`<div class="chip">${n}</div>`).join('')}
+        </div>
+        <button class="confirm-btn" onclick="closeSheet()">Selesai</button>
+      </div>
+    `;
+  }, 1300);
+}
+
+/* ---------- cek kupon ---------- */
+function cekKupon(){
+  const phone = normPhone(document.getElementById('lookupPhone').value);
+  const box = document.getElementById('lookupResults');
+  if(!phone){
+    box.innerHTML = '<div class="empty-note">Masukkan nomor WhatsApp terlebih dahulu.</div>';
+    return;
+  }
+  const found = purchases.filter(p => p.phone === phone);
+  if(found.length === 0){
+    box.innerHTML = '<div class="empty-note">Belum ada kupon terdaftar pada nomor ini.</div>';
+    return;
+  }
+  let html = '';
+  found.forEach(p=>{
+    p.numbers.forEach(n=>{
+      const isWin = winner && winner.number === n;
+      html += `<div class="coupon-chip"><span class="num">${n}</span><span class="status ${isWin?'win':''}">${isWin? '🎉 Menang' : 'Menunggu undian'}</span></div>`;
+    });
+  });
+  box.innerHTML = html;
+}
+
+/* ---------- simulasi pengundian ---------- */
+function simulasiUndian(){
+  const allNumbers = purchases.flatMap(p => p.numbers.map(n => ({n, name:p.name})));
+  if(allNumbers.length === 0){
+    showToast('Belum ada kupon terjual untuk diundi. Coba beli kupon dulu.');
+    return;
+  }
+  const pick = allNumbers[Math.floor(Math.random()*allNumbers.length)];
+  const maskedName = pick.name.length > 2 ? pick.name[0] + '***' + pick.name.slice(-1) : pick.name;
+  winner = { number: pick.n, name: maskedName };
+
+  const card = document.getElementById('winnerCard');
+  card.classList.add('revealed');
+  card.innerHTML = `
+    <div class="trophy">🏆</div>
+    <div style="font-size:12.5px; color:var(--accent-dark); font-weight:700;">Pemenang terpilih</div>
+    <div class="num">${winner.number}</div>
+    <p>a.n. ${winner.name} — selamat! Tim kami akan menghubungi via WhatsApp untuk verifikasi.</p>
+    <button class="demo-trigger" onclick="simulasiUndian()">🎬 Undi ulang (khusus demo)</button>
+  `;
+  fireConfetti();
+}
+
+/* ---------- confetti (lightweight, no external lib) ---------- */
+function fireConfetti(){
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#F2B705','#0B6E4F','#E63946','#FFFFFF'];
+  const pieces = Array.from({length:80}, ()=>({
+    x: Math.random()*canvas.width,
+    y: -20 - Math.random()*canvas.height*0.3,
+    r: 4 + Math.random()*4,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    vy: 2 + Math.random()*3,
+    vx: -1.5 + Math.random()*3,
+    rot: Math.random()*360,
+    vr: -6 + Math.random()*12
+  }));
+  let frame = 0;
+  function loop(){
+    frame++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+      ctx.restore();
+    });
+    if(frame < 140) requestAnimationFrame(loop);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  loop();
+}
+
+document.getElementById('overlay').addEventListener('click', (e)=>{
+  if(e.target.id === 'overlay') closeSheet();
+});
+
+/* ---------- init ---------- */
+renderProgress();
+</script>
+</body>
+</html>
